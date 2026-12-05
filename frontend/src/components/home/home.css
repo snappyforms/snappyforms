@@ -17,7 +17,7 @@ body:has(.sf-home) > div {
   --navy: var(--brand-navy);
   --deep: #234d7d;
   --brand: var(--brand-blue);
-  --bright: #285d98;
+  --bright: #246fe0;
   --tint: #e1edfc;
   --tint2: var(--brand-wash);
   --sun: var(--brand-gold);
@@ -70,7 +70,7 @@ body:has(.sf-home) > div {
 .sf-home .btn-outline:hover { background: var(--tint2); }
 .sf-home .btn-link { height: auto; padding: 0; border: 0; background: none; color: var(--deep); }
 .sf-home .btn-link:hover { text-decoration: underline; }
-.sf-home .demo-link { color: #946112; }
+.sf-home .demo-link { color: var(--bright); }
 
 /* ---------- Nav + bar ---------- */
 .sf-home .nav { position: sticky; top: 0; z-index: 50; background: var(--brand-gradient); box-shadow: 0 1px 0 var(--line); }
