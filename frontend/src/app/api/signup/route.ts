@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { handleApiError } from "@/lib/apiError";
-import { checkCooldown, checkRateLimit } from "@/lib/auth/rateLimit";
+import { checkRateLimit } from "@/lib/auth/rateLimit";
 import { notifySignup } from "@/lib/signupNotify";
 
 const signupSchema = z.object({
@@ -15,8 +15,9 @@ const signupSchema = z.object({
 const WINDOW_MS = 10 * 60 * 1000;
 // Hard ceiling on sign-up emails per instance, whatever the caller claims to be.
 // X-Forwarded-For is client-controlled, so the per-IP limit below is only a
-// first filter; this cap is what actually bounds inbox flooding and Resend usage.
+// first filter; this cap is what actually bounds inbox flooding and Formspree usage.
 const GLOBAL_MAX_PER_WINDOW = 30;
+const notifications = new Map<string, ReturnType<typeof notifySignup>>();
 
 export async function POST(request: Request) {
   try {
@@ -33,20 +34,34 @@ export async function POST(request: Request) {
       return NextResponse.json({ ok: true });
     }
 
-    // The same address twice within the window is a double-click or a repeat
-    // visit, not a new lead: thank them again without a second email.
-    if (!checkCooldown(`signup-email:${body.email}`, WINDOW_MS).allowed) {
-      return NextResponse.json({ ok: true });
+    let notification = notifications.get(body.email);
+    if (!notification) {
+      const global = checkRateLimit("signup:global", WINDOW_MS, GLOBAL_MAX_PER_WINDOW);
+      if (!global.allowed) {
+        console.warn("[signup] global cap reached; not emailed:", JSON.stringify({ email: body.email, role: body.role }));
+        return NextResponse.json({ error: "rate_limited", retryAfterMs: global.retryAfterMs }, { status: 429 });
+      }
+
+      // Share in-flight requests and keep successful notifications for the deduplication window.
+      notification = notifySignup({ email: body.email, role: body.role, source: body.source })
+        .then((result) => {
+          if (result === "sent") {
+            setTimeout(() => notifications.delete(body.email), WINDOW_MS).unref();
+          } else {
+            notifications.delete(body.email);
+          }
+          return result;
+        })
+        .catch((error: unknown) => {
+          notifications.delete(body.email);
+          throw error;
+        });
+      notifications.set(body.email, notification);
     }
 
-    const global = checkRateLimit("signup:global", WINDOW_MS, GLOBAL_MAX_PER_WINDOW);
-    if (!global.allowed) {
-      // Keep the lead in the logs even when the email budget is spent.
-      console.warn("[signup] global cap reached; not emailed:", JSON.stringify({ email: body.email, role: body.role }));
-      return NextResponse.json({ error: "rate_limited", retryAfterMs: global.retryAfterMs }, { status: 429 });
+    if (await notification === "not_configured") {
+      return NextResponse.json({ error: "signup_email_unavailable" }, { status: 503 });
     }
-
-    await notifySignup({ email: body.email, role: body.role, source: body.source });
     return NextResponse.json({ ok: true });
   } catch (error) {
     return handleApiError(error);
