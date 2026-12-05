@@ -26,8 +26,8 @@ export default function AssistingOrgs() {
                     <section id="table" className="px-6 pb-9 pt-5 sm:px-8">
                         <div className="overflow-x-auto rounded-lg border border-gray-200 shadow-sm">
                             <table className="w-full table-fixed divide-y divide-gray-200 bg-white text-left text-sm ">
-                                {/* <caption className="font-serif text-xl bg-[#285d98] text-white py-2">Assisting Organizations</caption> */}
-                                <thead className="bg-[#285d98] text-white text-xs font-semibold uppercase tracking-wider">
+                                {/* <caption className="font-serif text-xl bg-[#246fe0] text-white py-2">Assisting Organizations</caption> */}
+                                <thead className="bg-[#246fe0] text-white text-xs font-semibold uppercase tracking-wider">
                                     <tr>
                                         <th scope="col" className="px-6 py-3">Organization</th>
                                         <th scope="col" className="px-6 py-3">Website</th>

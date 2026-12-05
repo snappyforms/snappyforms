@@ -1,4 +1,5 @@
 import { inter, poppins } from "@/components/home/fonts";
+import BlueBackdrop from "@/components/BlueBackdrop";
 import SnappyWordmark from "@/components/SnappyWordmark";
 import type { Metadata } from "next";
 import styles from "./snap-education.module.css";
@@ -20,7 +21,7 @@ const assistingOrgs = "/assisting-orgs";
 export default function SnapEducationPage() {
   return (
     <div className={`${styles.page} ${poppins.variable} ${inter.variable}`}>
-      <div className={styles.backdrop} aria-hidden="true"><span /><span /><span /><span /><span /></div>
+      <BlueBackdrop />
       <div className={styles.shell}>
         <a href="#main" className="sr-only focus:not-sr-only focus:block focus:p-4">Skip to content</a>
         <header className="flex items-center justify-between border-b px-6 py-5">

@@ -81,7 +81,7 @@
 .paper > div { padding: 0 48px 12px; }
 .paper section[id] { scroll-margin-top: 24px; }
 /* .paper section[id] > p:first-child { color: #9a511c; } */
-.resourceLink { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; color: #285d98; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.resourceLink { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; color: #246fe0; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 .resourceLink:hover { color: #904a14; }
 .searchSteps { margin: 20px 0 0; padding-left: 22px; list-style: decimal; font-size: 14px; line-height: 1.8; color: #52657e; }
 .searchSteps li + li { margin-top: 12px; }

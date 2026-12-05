@@ -236,6 +236,7 @@ export default function HomePage() {
             <SnappyWordmark />
           </a>
           <nav className="nav-links" aria-label="Main">
+            <a href="/prototype">Demo</a>
             <a href="#how">How it works</a>
             <a href="#both">Volunteers</a>
             <a href="#both">Organizations</a>
@@ -368,14 +369,14 @@ export default function HomePage() {
 
                 <div className="reveal">
                   <ol className="timeline" hidden={audience !== "vol"}>
-                    <li><span className="num">01</span><div><h3>Fill it in once</h3><p>Answer simple questions on your phone. Not sure about something? Tap &quot;I don&apos;t know yet&quot; and your organization fills it in.</p></div></li>
-                    <li><span className="num">02</span><div><h3>Send one link</h3><p>We text or email a secure link to your supervisor. They use what they already have. No account needed.</p></div></li>
-                    <li><span className="num">03</span><div><h3>We handle it from there</h3><p>We follow up until it&apos;s signed. You get the finished form, ready for your County Assistance Office. Next month, it starts already filled in.</p></div></li>
+                    <li><span className="num">1</span><div><h3>Fill it in once</h3><p>Answer simple questions on your phone. Not sure about something? Tap &quot;I don&apos;t know yet&quot; and your organization fills it in.</p></div></li>
+                    <li><span className="num">2</span><div><h3>Send one link</h3><p>We text or email a secure link to your supervisor. They use what they already have. No account needed.</p></div></li>
+                    <li><span className="num">3</span><div><h3>We handle it from there</h3><p>We follow up until it&apos;s signed. You get the finished form, ready for your County Assistance Office. Next month, it starts already filled in.</p></div></li>
                   </ol>
                   <ol className="timeline" hidden={audience !== "org"}>
-                    <li><span className="num">01</span><div><h3>Get a link</h3><p>Your volunteer sends a link by text or email. Open it on any phone or computer. No login, no new software.</p></div></li>
-                    <li><span className="num">02</span><div><h3>Check, add, and sign</h3><p>The form is already filled in. You add only what the volunteer didn&apos;t know, then sign on screen.</p></div></li>
-                    <li><span className="num">03</span><div><h3>We handle the rest</h3><p>The signed form goes back to your volunteer. You keep a record of every form you&apos;ve signed, in one place.</p></div></li>
+                    <li><span className="num">1</span><div><h3>Get a link</h3><p>Your volunteer sends a link by text or email. Open it on any phone or computer. No login, no new software.</p></div></li>
+                    <li><span className="num">2</span><div><h3>Check, add, and sign</h3><p>The form is already filled in. You add only what the volunteer didn&apos;t know, then sign on screen.</p></div></li>
+                    <li><span className="num">3</span><div><h3>We handle the rest</h3><p>The signed form goes back to your volunteer. You keep a record of every form you&apos;ve signed, in one place.</p></div></li>
                   </ol>
                 </div>
               </div>
