@@ -35,6 +35,7 @@ export async function notifySignup(signup: Signup): Promise<SignupNotifyResult> 
 
   const res = await fetch(endpoint, {
     method: "POST",
+    signal: AbortSignal.timeout(10_000),
     headers: { "Content-Type": "application/json", Accept: "application/json" },
     body: JSON.stringify({
       email: signup.email,
